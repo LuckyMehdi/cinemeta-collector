@@ -7,3 +7,4 @@ pyvenv.cfg
 src/.env
 src/*/*.csv
 src/*.csv
+__pycache__/
