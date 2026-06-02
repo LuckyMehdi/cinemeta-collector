@@ -82,3 +82,7 @@ imdb_id, tmdb_id, media_type, title, release_date, genres, actors, writers,
 directors, country, runtime, awards, imdbRating, imdbVotes, metascore,
 rotten_tomatoes, metacritic_rating, letterbox_rating, letterbox_votes
 ```
+
+## License
+
+MIT. See `LICENSE`.
