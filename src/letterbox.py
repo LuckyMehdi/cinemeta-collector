@@ -1,6 +1,8 @@
 import json
 from html.parser import HTMLParser
 
+from curl_cffi import requests
+
 
 LETTERBOXD_IMDB_URL = "https://letterboxd.com/imdb/{imdb_id}/"
 
@@ -21,7 +23,7 @@ def get_letterboxd_metrics(url: str) -> dict | None:
     }
 
     try:
-        response = _get(url, headers)
+        response = requests.get(url, headers=headers, impersonate="chrome120", timeout=15)
         if response.status_code != 200:
             print(f"  [Letterboxd miss] HTTP {response.status_code}: {url}")
             return None
@@ -41,17 +43,6 @@ def get_letterboxd_metrics(url: str) -> dict | None:
     except Exception as exc:
         print(f"  [Letterboxd error] {url}: {exc}")
         return None
-
-
-def _get(url: str, headers: dict):
-    try:
-        from curl_cffi import requests as curl_requests
-
-        return curl_requests.get(url, headers=headers, impersonate="chrome120", timeout=15)
-    except ModuleNotFoundError:
-        import requests
-
-        return requests.get(url, headers=headers, timeout=15)
 
 
 def _extract_json_ld(html: str) -> str:

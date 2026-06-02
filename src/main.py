@@ -21,7 +21,7 @@ OUTPUT_COLUMNS = [
     "writers",
     "directors",
     "country",
-    "runtime"
+    "runtime",
     "awards",
     "imdbRating",
     "imdbVotes",
