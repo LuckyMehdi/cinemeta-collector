@@ -4,3 +4,6 @@ lib/
 bin/
 lib64
 pyvenv.cfg
+src/.env
+src/*/*.csv
+src/*.csv
